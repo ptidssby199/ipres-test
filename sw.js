@@ -1,6 +1,6 @@
 // IPresS Service Worker v1.0.1
-const CACHE_NAME = 'IPresS-v9';
-const ASSETS_CACHE = 'IPresS-assets-v9';
+const CACHE_NAME = 'IPresS-v10';
+const ASSETS_CACHE = 'IPresS-assets-v10';
 
 // File lokal yang di-cache
 const STATIC_ASSETS = [

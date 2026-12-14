@@ -557,7 +557,6 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
       <div class="quick-actions" id="quick-actions-grid">
         <button class="quick-btn" onclick="openAbsenModal()"><div class="qb-icon" style="background:var(--green-light)"><i class="fas fa-fingerprint" style="color:var(--green)"></i></div><span>Absen</span></button>
         <button class="quick-btn" onclick="switchTab('izin')"><div class="qb-icon" style="background:var(--primary-light)"><i class="fas fa-file-alt" style="color:var(--primary)"></i></div><span>Ijin</span></button>
-        <button class="quick-btn" onclick="openVisitModal()"><div class="qb-icon" style="background:#ecfeff"><i class="fas fa-map-marked-alt" style="color:#0891b2"></i></div><span>Visit</span></button>
         <button class="quick-btn" onclick="switchTab('riwayat')"><div class="qb-icon" style="background:var(--yellow-light)"><i class="fas fa-history" style="color:var(--yellow)"></i></div><span>Riwayat</span></button>
         <button class="quick-btn" id="qb-jadwal" style="display:none" onclick="switchTab('jadwal')"><div class="qb-icon" style="background:#f0fdfa"><i class="fas fa-calendar-alt" style="color:#0d9488"></i></div><span>Jadwal</span></button>
         <button class="quick-btn" id="qb-laporan" style="display:none" onclick="switchTab('laporan')"><div class="qb-icon" style="background:#f5f3ff"><i class="fas fa-chart-bar" style="color:#7c3aed"></i></div><span>Laporan</span></button>
@@ -565,8 +564,6 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
       </div>
       <div class="section-title">Aktivitas Terakhir</div>
       <div class="activity-list" id="activity-list"><div class="empty-state"><i class="fas fa-inbox"></i><p>Belum ada aktivitas hari ini</p></div></div>
-      <div class="section-title">Visit Hari Ini</div>
-      <div class="activity-list" id="visit-today-list"><div class="empty-state"><i class="fas fa-map-marked-alt"></i><p>Belum ada visit hari ini</p></div></div>
     </div>
 
     <!-- RIWAYAT -->
@@ -629,12 +626,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 
     <!-- LAPORAN -->
     <div class="tab-content" id="tab-laporan">
-      <div class="laporan-header"><h2><i class="fas fa-chart-bar" style="margin-right:8px"></i>Laporan &amp; Rekap</h2><p>Kelola dan ekspor data kehadiran &amp; kunjungan karyawan</p></div>
-      <div style="display:flex;gap:8px;margin-bottom:14px">
-        <button class="filter-chip active" id="lap-chip-absensi" onclick="switchLaporanMode('absensi')" style="flex:1;text-align:center;padding:9px;border-radius:8px;border:1.5px solid var(--primary);background:var(--primary-light);color:var(--primary);font-weight:700;font-size:.82rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif"><i class="fas fa-fingerprint" style="margin-right:5px"></i>Rekap Absensi</button>
-        <button class="filter-chip" id="lap-chip-visit" onclick="switchLaporanMode('visit')" style="flex:1;text-align:center;padding:9px;border-radius:8px;border:1.5px solid var(--border);background:var(--card);color:var(--text-muted);font-weight:700;font-size:.82rem;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif"><i class="fas fa-map-marked-alt" style="margin-right:5px"></i>Rekap Visit</button>
-      </div>
-      <div id="laporan-absensi-section">
+      <div class="laporan-header"><h2><i class="fas fa-chart-bar" style="margin-right:8px"></i>Laporan Rekap Absensi</h2><p>Kelola dan ekspor data kehadiran karyawan</p></div>
       <div class="laporan-filter">
         <div class="laporan-filter-row">
           <div>
@@ -674,43 +666,6 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
         </table>
       </div>
       <div id="laporan-empty" class="empty-state"><i class="fas fa-chart-bar"></i><p>Pilih periode tanggal lalu klik Tampilkan</p></div>
-      </div>
-
-      <!-- SECTION: LAPORAN VISIT -->
-      <div id="laporan-visit-section" style="display:none">
-        <div class="laporan-filter">
-          <div class="laporan-filter-row">
-            <div>
-              <div style="font-size:.75rem;font-weight:600;color:var(--text-muted);margin-bottom:5px">Dari Tanggal</div>
-              <input type="date" id="visit-lap-dari" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;outline:none;">
-            </div>
-            <div>
-              <div style="font-size:.75rem;font-weight:600;color:var(--text-muted);margin-bottom:5px">Sampai Tanggal</div>
-              <input type="date" id="visit-lap-sampai" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;outline:none;">
-            </div>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
-            <button onclick="setPeriodeLaporanVisit('today')" style="padding:5px 10px;border-radius:6px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:.72rem;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">Hari Ini</button>
-            <button onclick="setPeriodeLaporanVisit('week')" style="padding:5px 10px;border-radius:6px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:.72rem;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">Minggu Ini</button>
-            <button onclick="setPeriodeLaporanVisit('month')" style="padding:5px 10px;border-radius:6px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:.72rem;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">Bulan Ini</button>
-            <button onclick="setPeriodeLaporanVisit('lastmonth')" style="padding:5px 10px;border-radius:6px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:.72rem;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif">Bulan Lalu</button>
-          </div>
-          <input class="lap-search" type="text" id="visit-lap-nama-filter" placeholder="Cari nama karyawan..." oninput="filterVisitTable()">
-          <button class="btn-laporan-load" onclick="loadLaporanVisit()"><i class="fas fa-search"></i> Tampilkan Laporan Visit</button>
-          <button class="btn-export-excel" style="width:100%;background:#ecfeff;border-color:#0891b2;color:#0891b2" onclick="exportExcelVisit()"><i class="fas fa-file-excel"></i> Export Excel</button>
-        </div>
-        <div class="rekap-stats" id="visit-rekap-stats" style="display:none;grid-template-columns:repeat(2,1fr)">
-          <div class="rekap-stat-card"><div class="rs-val" id="rs-visit-pegawai" style="color:var(--primary)">0</div><div class="rs-label">Karyawan</div></div>
-          <div class="rekap-stat-card"><div class="rs-val" id="rs-visit-total" style="color:#0891b2">0</div><div class="rs-label">Total Visit</div></div>
-        </div>
-        <div class="rekap-table-wrap" id="visit-rekap-table-wrap" style="display:none">
-          <table class="rekap-table" id="visit-rekap-table">
-            <thead><tr><th>No</th><th>Nama</th><th>Tanggal</th><th>Jam</th><th>Keterangan</th><th>Lokasi</th><th>Foto</th></tr></thead>
-            <tbody id="visit-rekap-tbody"></tbody>
-          </table>
-        </div>
-        <div id="laporan-visit-empty" class="empty-state"><i class="fas fa-map-marked-alt"></i><p>Pilih periode tanggal lalu klik Tampilkan</p></div>
-      </div>
     </div>
 
     <!-- KELOLA USER (Admin only) -->
@@ -815,7 +770,6 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
     <button class="bottom-nav-item" id="nav-riwayat" onclick="switchTab('riwayat')"><i class="fas fa-history"></i><span>Riwayat</span></button>
     <button class="bottom-nav-item" id="nav-absen-center" onclick="openAbsenModal()"><div class="nav-absen-btn"><i class="fas fa-fingerprint"></i></div><span style="font-size:.6rem;margin-top:4px">Absen</span></button>
     <button class="bottom-nav-item" id="nav-izin" onclick="switchTab('izin')"><i class="fas fa-file-alt"></i><span>Ijin</span></button>
-    <button class="bottom-nav-item" id="nav-visit" onclick="openVisitModal()"><i class="fas fa-map-marked-alt"></i><span>Visit</span></button>
     <button class="bottom-nav-item" id="nav-jadwal" style="display:none" onclick="switchTab('jadwal')"><i class="fas fa-calendar-alt"></i><span>Jadwal</span></button>
     <button class="bottom-nav-item" id="nav-laporan" style="display:none" onclick="switchTab('laporan')"><i class="fas fa-chart-bar"></i><span>Laporan</span></button>
     <button class="bottom-nav-item" id="nav-users" style="display:none" onclick="switchTab('users')"><i class="fas fa-users-cog"></i><span>Users</span></button>
@@ -1088,10 +1042,6 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
       <div id="absen-map"></div>
       <div class="map-info-row loading" id="map-status-row"><i class="fas fa-spinner fa-spin"></i><div><div style="font-weight:700">Mengambil lokasi GPS...</div></div></div>
       <div class="map-radius-note" id="map-radius-note"></div>
-      <div id="field-checkout-box" style="display:none;background:#fff7ed;border:1.5px solid #fed7aa;border-radius:10px;padding:12px;margin-bottom:14px">
-        <div style="font-size:.8rem;color:#9a3412;margin-bottom:8px"><i class="fas fa-info-circle"></i> Anda di luar radius kantor. Jika sedang kunjungan/dinas ke lapangan dan tidak bisa balik ke kantor untuk absen pulang, gunakan opsi ini.</div>
-        <button type="button" id="btn-field-checkout" class="btn-next-step" style="background:#ea580c" onclick="useFieldCheckout()"><i class="fas fa-map-marked-alt"></i> Checkout Dinas Luar (Absen Pulang dari Lapangan)</button>
-      </div>
       <div style="padding:0 0 16px"><button class="btn-next-step" id="btn-step1-next" onclick="goToStep(2)" disabled><i class="fas fa-arrow-right"></i> Lanjut ke Pilih Absen</button><button class="btn-cancel-modal" onclick="closeAbsenModal()">Batal</button></div>
     </div>
     <div class="absen-step-content" id="step-2">
@@ -1161,38 +1111,6 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
         <button class="btn-masuk" id="btn-submit-absen" onclick="doSubmitAbsen()" disabled style="width:100%;margin-bottom:8px;justify-content:center;opacity:.5"><i class="fas fa-paper-plane"></i> <span id="btn-submit-label">Submit Absen</span></button>
         <button class="btn-back-step" onclick="goToStep(2)"><i class="fas fa-arrow-left"></i> Kembali</button>
       </div>
-    </div>
-  </div>
-</div>
-
-<!-- VISIT MODAL -->
-<div class="modal-overlay" id="modal-visit">
-  <div class="modal-sheet">
-    <div class="modal-handle"></div>
-    <div class="absen-step-title"><i class="fas fa-map-marked-alt"></i> Catat Kunjungan (Visit)</div>
-    <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:14px">Gunakan ini untuk mencatat kunjungan/dinas ke lapangan — terpisah dari absensi masuk/pulang.</p>
-
-    <div style="margin-bottom:14px">
-      <div style="font-size:.75rem;font-weight:600;color:var(--text-muted);margin-bottom:5px">Tujuan / Keterangan Visit</div>
-      <textarea id="visit-keterangan" rows="2" placeholder="Contoh: Kunjungan ke toko/customer ABC" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;outline:none;resize:vertical"></textarea>
-    </div>
-
-    <div class="map-info-row loading" id="visit-loc-row"><i class="fas fa-spinner fa-spin"></i><div><div style="font-weight:700">Mengambil lokasi GPS...</div></div></div>
-
-    <div class="camera-area" id="camera-area-visit" style="margin-top:12px">
-      <div class="cam-placeholder" id="cam-placeholder-visit"><i class="fas fa-camera"></i><div style="font-size:.82rem;margin-top:6px">Tekan tombol untuk aktifkan kamera</div></div>
-      <video id="camera-video-visit" style="display:none" autoplay playsinline muted></video>
-      <canvas id="camera-canvas-visit" style="display:none"></canvas>
-      <div class="cam-photo-taken" id="cam-taken-badge-visit" style="display:none"><i class="fas fa-check"></i> Foto diambil</div>
-    </div>
-    <div style="display:flex;gap:8px;margin-top:10px">
-      <button type="button" class="btn-next-step" style="flex:1;background:#0891b2" onclick="startCameraVisit()"><i class="fas fa-camera"></i> Aktifkan Kamera</button>
-      <button type="button" class="btn-next-step" style="flex:1" onclick="capturePhotoVisit()"><i class="fas fa-circle"></i> Ambil Foto</button>
-    </div>
-
-    <div style="padding:16px 0">
-      <button class="btn-masuk" id="btn-submit-visit" onclick="submitVisit()" style="width:100%;margin-bottom:8px;justify-content:center;background:#0891b2"><i class="fas fa-paper-plane"></i> Simpan Visit</button>
-      <button class="btn-cancel-modal" onclick="closeVisitModal()">Batal</button>
     </div>
   </div>
 </div>
@@ -1476,7 +1394,7 @@ function finishLogin(isRestore=false){
   document.getElementById('page-login').style.display='none';
   document.getElementById('session-check').classList.remove('show');
   applyRoleUI();updateProfileUI();
-  loadMyAbsensiToday();loadMyAbsensiHistory();loadMyIzin();loadProfileStats();loadMyJadwalHariIni();loadMyVisitToday();
+  loadMyAbsensiToday();loadMyAbsensiHistory();loadMyIzin();loadProfileStats();loadMyJadwalHariIni();
   updatePendingBadge();
   document.getElementById('page-login').style.display='none';
   document.getElementById('page-app').style.display='block';
@@ -1492,7 +1410,6 @@ function finishLogin(isRestore=false){
       loadMyAbsensiToday();
       loadProfileStats();
       loadMyJadwalHariIni();
-      loadMyVisitToday();
       // Jika sedang di tab laporan, refresh laporan juga
       if(document.getElementById('tab-laporan').classList.contains('active')&&window._laporanLoaded){
         loadLaporan(true);
@@ -1573,30 +1490,6 @@ function switchTab(name){
 }
 
 // LOAD DATA
-function lihatVisitFotoToday(idx){
-  const r=window._visitTodayData?.[idx];
-  if(!r||!r.photoBase64) return;
-  const w=window.open('','_blank');
-  w.document.write('<title>Foto Visit</title><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh"><img src="'+r.photoBase64+'" style="max-width:100%;max-height:100vh"></body>');
-}
-async function loadMyVisitToday(){
-  if(!firebaseDb||!currentUser)return;
-  const today=getLocalDateStr();
-  try{
-    // Hanya 1 where clause (uid==) → tidak butuh index, filter tanggal di JS
-    const snap=await firebaseDb.collection('visit').where('uid','==',currentUser.uid).get();
-    const todayDocs=snap.docs.map(d=>d.data()).filter(d=>d.date===today).sort((a,b)=>(a.time||'')>(b.time||'')?1:-1);
-    window._visitTodayData=todayDocs;
-    const c=document.getElementById('visit-today-list');
-    if(!c)return;
-    if(!todayDocs.length){c.innerHTML='<div class="empty-state"><i class="fas fa-map-marked-alt"></i><p>Belum ada visit hari ini</p></div>';return;}
-    c.innerHTML=todayDocs.map((r,i)=>{
-      const fotoBtn=r.photoBase64?`<button class="rekap-foto-btn" style="padding:3px 8px;font-size:.7rem" onclick="lihatVisitFotoToday(${i})"><i class="fas fa-camera"></i></button>`:'';
-      return `<div class="activity-item"><div class="activity-dot" style="background:#0891b2"></div><div class="activity-info"><div class="a-title">${r.keterangan||'Visit'}</div><div class="a-sub"><i class="fas fa-clock" style="font-size:.7rem"></i> ${r.time||'—'}</div></div><div class="activity-time" style="display:flex;align-items:center;gap:6px">${r.lat?(r.lat.toFixed(4)+','+r.lng.toFixed(4)):'—'}${fotoBtn}</div></div>`;
-    }).join('');
-  }catch(e){ /* diam saja jika gagal, tidak mengganggu tampilan utama */ }
-}
-
 async function loadMyAbsensiToday(){
   if(!firebaseDb||!currentUser)return;
   const today=getLocalDateStr();
@@ -1608,7 +1501,7 @@ async function loadMyAbsensiToday(){
     const c=document.getElementById('activity-list');
     if(!todayDocs.length){c.innerHTML='<div class="empty-state"><i class="fas fa-inbox"></i><p>Belum ada aktivitas hari ini</p></div>';return;}
     const actDocs=todayDocs.sort((a,b)=>(a.time||'')>(b.time||'')?1:-1);
-    c.innerHTML=actDocs.map(r=>{const dl=r.checkoutMode==='lapangan'?' <span style="background:#ffedd5;color:#9a3412;font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:99px;margin-left:4px">Dinas Luar</span>':'';return`<div class="activity-item"><div class="activity-dot" style="background:${r.type==='masuk'?'#16a34a':'#f97316'}"></div><div class="activity-info"><div class="a-title">${r.type==='masuk'?'Absen Masuk':'Absen Pulang'}${dl}</div><div class="a-sub"><i class="fas fa-clock" style="font-size:.7rem"></i> ${r.time}</div></div><div class="activity-time">${r.lat?(r.lat.toFixed(4)+','+r.lng.toFixed(4)):'—'}</div></div>`;}).join('');
+    c.innerHTML=actDocs.map(r=>{return`<div class="activity-item"><div class="activity-dot" style="background:${r.type==='masuk'?'#16a34a':'#f97316'}"></div><div class="activity-info"><div class="a-title">${r.type==='masuk'?'Absen Masuk':'Absen Pulang'}</div><div class="a-sub"><i class="fas fa-clock" style="font-size:.7rem"></i> ${r.time}</div></div><div class="activity-time">${r.lat?(r.lat.toFixed(4)+','+r.lng.toFixed(4)):'—'}</div></div>`;}).join('');
     actDocs.forEach(r=>{if(r.type==='masuk'){document.getElementById('stat-masuk').textContent=r.time;document.getElementById('today-status').textContent='Sudah Absen Masuk ✓';}if(r.type==='pulang'){document.getElementById('stat-pulang').textContent=r.time;document.getElementById('today-status').textContent='Sudah Absen Pulang ✓';}});
     // Hitung hadir bulan ini — hanya hadir murni (bukan izinAutoFill)
     const m=new Date().getMonth()+1,y=new Date().getFullYear();
@@ -1713,7 +1606,7 @@ function closeAbsenModal(){
   document.getElementById('modal-absen').classList.remove('open');
   if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
   resetCameraUI();capturedPhoto=null;currentLocation=null;locationOk=false;selectedAbsenType=null;verifMethod=null;verifDone=false;
-  selectedCabangData=null;fieldCheckoutMode=false;
+  selectedCabangData=null;
   window._faceWarnFlag=false;window._faceWarnSimilarity=null;
   const fvr=document.getElementById('face-verif-result');if(fvr)fvr.style.display='none';
 }
@@ -1730,22 +1623,7 @@ function goToStep(n){
   [0,1,2].forEach(i=>{ const el=document.getElementById('step-line-'+i); if(el) el.classList.toggle('done',i<n); });
   if(n===0){ loadCabangListAbsen(); }
   if(n===1){ applySelectedCabang(); initAbsenMap(); }
-  if(n===2){ applyFieldCheckoutStepLock(); }
   if(n===3){ buildConfirmSummary(); resetVerifState(); }
-}
-
-function applyFieldCheckoutStepLock(){
-  const btnM=document.getElementById('btn-pilih-masuk');
-  if(fieldCheckoutMode){
-    btnM.disabled=true;
-    btnM.style.opacity='.4';
-    btnM.style.cursor='not-allowed';
-    pilihJenisAbsen('pulang');
-  } else {
-    btnM.disabled=false;
-    btnM.style.opacity='';
-    btnM.style.cursor='';
-  }
 }
 
 async function pilihJenisAbsen(type){
@@ -1856,7 +1734,7 @@ async function doFingerprintVerif(){
 
     if(cred){
       verifMethod='fingerprint';verifDone=true;
-      showVerifStatus('success','✅ Fingerprint terverifikasi! Anda bisa langsung submit absen.');
+      showVerifStatus('success','✅ Fingerprint terverifikasi! Absen akan otomatis dikirim...');
       btn.innerHTML='<i class="fas fa-check"></i> Terverifikasi';
       enableSubmitAbsen('var(--green)');
     }
@@ -1889,7 +1767,7 @@ async function doFingerprintVerifGet(){
     });
     if(cred){
       verifMethod='fingerprint';verifDone=true;
-      showVerifStatus('success','✅ Fingerprint terverifikasi!');
+      showVerifStatus('success','✅ Fingerprint terverifikasi! Absen akan otomatis dikirim...');
       btn.innerHTML='<i class="fas fa-check"></i> Terverifikasi';
       enableSubmitAbsen('var(--green)');
     }
@@ -1927,7 +1805,14 @@ function switchToFingerprintVerif(){
   document.getElementById('btn-do-fingerprint').innerHTML='<i class="fas fa-fingerprint"></i> Verifikasi dengan Fingerprint';
 }
 
+let _absenSubmitting=false;
 async function doSubmitAbsen(){
+  if(_absenSubmitting) return; // cegah double-submit (auto-submit + klik manual)
+  _absenSubmitting=true;
+  try{ await _doSubmitAbsenInner(); }
+  finally{ _absenSubmitting=false; }
+}
+async function _doSubmitAbsenInner(){
   if(!selectedAbsenType){showToast('Pilih jenis absen dulu','warning');return;}
 
   if(verifMethod === 'fingerprint'){
@@ -2131,22 +2016,7 @@ function analyzeLocation(samples){
     else setMapStatus('luar','✗ Di luar zona absensi','Jarak: '+Math.round(dist)+' m (radius: 20 m)');
     document.getElementById('map-radius-note').textContent='Zona: '+fallback.nama+' — Radius 20 m';
   }
-  fieldCheckoutMode=false;
-  const fcBox=document.getElementById('field-checkout-box');
-  if(fcBox) fcBox.style.display=locationOk?'none':'block';
   document.getElementById('btn-step1-next').disabled=!locationOk;
-}
-
-// ── CHECKOUT DINAS LUAR (absen pulang dari luar radius kantor) ──────
-// Untuk kasus karyawan kunjungan/dinas ke lapangan dan jam kerja habis
-// sebelum sempat balik ke kantor untuk absen pulang.
-let fieldCheckoutMode=false;
-function useFieldCheckout(){
-  fieldCheckoutMode=true;
-  locationOk=true; // bypass radius kantor, GPS asli tetap direkam apa adanya
-  setMapStatus('dalam','📍 Mode Dinas Luar aktif','Absen pulang akan tercatat dari lokasi lapangan saat ini');
-  document.getElementById('btn-step1-next').disabled=false;
-  showToast('Mode Checkout Dinas Luar aktif — lanjut ke absen pulang','info');
 }
 
 function showFakeGPSWarning(warnings, score, lat, lng, acc){
@@ -2438,6 +2308,15 @@ function enableSubmitAbsen(color='var(--green)'){
   btn.style.background = color;
   // Auto-scroll ke tombol submit agar tidak perlu geser manual
   setTimeout(()=>{ btn.scrollIntoView({behavior:'smooth', block:'center'}); }, 200);
+  // AUTO-SUBMIT: setelah verifikasi (fingerprint / selfie) berhasil, langsung kirim absen
+  // tanpa perlu menekan tombol Submit. Jeda singkat agar status verifikasi sempat terbaca.
+  setTimeout(()=>{
+    const modalOpen = document.getElementById('modal-absen').classList.contains('open');
+    const step3Active = document.getElementById('step-3').classList.contains('active');
+    if(modalOpen && step3Active && verifDone && selectedAbsenType && !_absenSubmitting){
+      doSubmitAbsen();
+    }
+  }, 1000);
 }
 
 async function runFaceVerification(canvasEl){
@@ -2502,7 +2381,7 @@ async function runFaceVerification(canvasEl){
       fvBar.style.background = 'var(--green)';
       fvMsg.className = 'face-verify-status fvs-success';
       fvMsg.innerHTML = `<i class="fas fa-check-circle"></i> Wajah terverifikasi! Kecocokan ${similarity}%`;
-      showVerifStatus('success', `✅ Wajah terverifikasi (${similarity}% cocok)`);
+      showVerifStatus('success', `✅ Wajah terverifikasi (${similarity}% cocok). Absen otomatis dikirim...`);
       verifDone = true;
       enableSubmitAbsen('var(--green)');
     } else if(distance <= FACE_MATCH_THRESHOLD + 0.15){
@@ -2797,10 +2676,7 @@ function buildConfirmSummary(){
   document.getElementById('confirm-role').textContent=currentUser?.role||'—';
   document.getElementById('confirm-time').textContent='⏰ '+h+' — '+D[now.getDay()]+', '+now.getDate()+' '+M[now.getMonth()]+' '+now.getFullYear();
   if(currentLocation)document.getElementById('confirm-loc').textContent=currentLocation.lat.toFixed(5)+', '+currentLocation.lng.toFixed(5)+' (±'+Math.round(currentLocation.acc||0)+'m)';
-  const _ac=selectedCabangData||officeConfig;
-  if(fieldCheckoutMode){
-    document.getElementById('confirm-radius-row').innerHTML='<i class="fas fa-map-marked-alt" style="color:#ea580c;width:14px"></i><span style="color:#ea580c;font-weight:700">Dinas Luar — checkout dari lapangan (di luar radius kantor)</span>';
-  } else if(_ac) document.getElementById('confirm-radius-txt').textContent='Dalam zona '+(_ac.nama||'kantor')+' (radius '+(_ac.radius||20)+'m)';
+  const _ac=selectedCabangData||officeConfig; if(_ac) document.getElementById('confirm-radius-txt').textContent='Dalam zona '+(_ac.nama||'kantor')+' (radius '+(_ac.radius||20)+'m)';
   else document.getElementById('confirm-radius-row').innerHTML='<i class="fas fa-info-circle" style="color:var(--yellow);width:14px"></i><span style="color:var(--yellow)">Radius belum dikonfigurasi</span>';
   // Tampilkan jenis absen yang dipilih
   const jenisEl=document.getElementById('confirm-jenis-txt');
@@ -2921,13 +2797,9 @@ async function submitAbsen(type){
       uid:currentUser?.uid, userName:currentUser?.name, userRole:currentUser?.userRole,
       checkInMachine: type==='masuk' ? ((selectedCabangData||officeConfig)?.checkInMachine || CHECKIN_MACHINE_CODE) : ((selectedCabangData||officeConfig)?.checkOutMachine || CHECKOUT_MACHINE_CODE),
       checkOutMachine: type==='pulang' ? ((selectedCabangData||officeConfig)?.checkOutMachine || CHECKOUT_MACHINE_CODE || null) : null,
-      // Checkout Dinas Luar: kode absenceType TETAP AT-SB1-0004 (default), hanya diberi
-      // label & flag tambahan agar bisa dibedakan di histori/rekap, tanpa mengubah kode sync.
-      absenceType: fieldCheckoutMode ? ABSENCE_TYPE_CODE : ((selectedCabangData||officeConfig)?.absenceType || ABSENCE_TYPE_CODE),
-      absenceLabel: fieldCheckoutMode ? 'Dinas Luar' : null,
-      checkoutMode: fieldCheckoutMode ? 'lapangan' : null,
+      absenceType: (selectedCabangData||officeConfig)?.absenceType || ABSENCE_TYPE_CODE,
       cabangId: selectedCabangData?.id || null,
-      cabangNama: fieldCheckoutMode ? 'Lapangan (Dinas Luar)' : (selectedCabangData?.nama || (officeConfig?.nama || 'Kantor Pusat')),
+      cabangNama: selectedCabangData?.nama || (officeConfig?.nama || 'Kantor Pusat'),
       faceWarn: window._faceWarnFlag || false,
       faceWarnSimilarity: window._faceWarnFlag ? (window._faceWarnSimilarity||null) : null,
     });
@@ -2969,147 +2841,6 @@ function compressPhotoForOffline(dataUrl){
   });
 }
 
-// ============================================================
-// FITUR VISIT (Kunjungan Lapangan) — terpisah dari absensi
-// ============================================================
-let visitStream=null, visitPhoto=null, visitLocation=null;
-
-function openVisitModal(){
-  const el=document.getElementById('modal-visit');
-  el.style.display='';
-  el.classList.add('open');
-  document.getElementById('visit-keterangan').value='';
-  visitPhoto=null; visitLocation=null;
-  document.getElementById('cam-placeholder-visit').style.display='';
-  document.getElementById('camera-video-visit').style.display='none';
-  document.getElementById('camera-canvas-visit').style.display='none';
-  document.getElementById('cam-taken-badge-visit').style.display='none';
-  const row=document.getElementById('visit-loc-row');
-  row.className='map-info-row loading';
-  row.innerHTML='<i class="fas fa-spinner fa-spin"></i><div><div style="font-weight:700">Mengambil lokasi GPS...</div></div>';
-  getVisitLocation();
-}
-function closeVisitModal(){
-  document.getElementById('modal-visit').classList.remove('open');
-  if(visitStream){visitStream.getTracks().forEach(t=>t.stop());visitStream=null;}
-  visitPhoto=null; visitLocation=null;
-}
-function getVisitLocation(){
-  if(!navigator.geolocation){
-    const row=document.getElementById('visit-loc-row');
-    row.className='map-info-row luar';
-    row.innerHTML='<i class="fas fa-times-circle"></i><div><div style="font-weight:700">GPS tidak tersedia di perangkat ini</div></div>';
-    return;
-  }
-  navigator.geolocation.getCurrentPosition(pos=>{
-    visitLocation={lat:pos.coords.latitude,lng:pos.coords.longitude,acc:pos.coords.accuracy};
-    const row=document.getElementById('visit-loc-row');
-    row.className='map-info-row dalam';
-    row.innerHTML='<i class="fas fa-check-circle"></i><div><div style="font-weight:700">Lokasi berhasil diambil</div><div style="font-size:.75rem;margin-top:2px;opacity:.8">'+visitLocation.lat.toFixed(5)+', '+visitLocation.lng.toFixed(5)+' (±'+Math.round(visitLocation.acc||0)+'m)</div></div>';
-  }, err=>{
-    const row=document.getElementById('visit-loc-row');
-    row.className='map-info-row luar';
-    row.innerHTML='<i class="fas fa-times-circle"></i><div><div style="font-weight:700">Gagal mengambil lokasi</div><div style="font-size:.75rem;margin-top:2px;opacity:.8">'+(err.message||'Aktifkan izin lokasi lalu coba lagi')+'</div></div>';
-  }, {enableHighAccuracy:true, timeout:15000, maximumAge:0});
-}
-function startCameraVisit(){
-  if(!navigator.mediaDevices){showToast('Kamera tidak tersedia','error');return;}
-  navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false})
-    .then(s=>{
-      visitStream=s;
-      const v=document.getElementById('camera-video-visit');
-      v.srcObject=s; v.style.display='block';
-      document.getElementById('cam-placeholder-visit').style.display='none';
-      document.getElementById('cam-taken-badge-visit').style.display='none';
-    })
-    .catch(()=>showToast('Izin kamera ditolak','error'));
-}
-function capturePhotoVisit(){
-  const v=document.getElementById('camera-video-visit');
-  if(!visitStream||v.style.display==='none'){showToast('Aktifkan kamera dulu','warning');return;}
-  const c=document.getElementById('camera-canvas-visit');
-  const MAX_SIZE=800;
-  let w=v.videoWidth, h=v.videoHeight;
-  if(w>MAX_SIZE||h>MAX_SIZE){
-    if(w>h){h=Math.round(h*(MAX_SIZE/w));w=MAX_SIZE;}
-    else{w=Math.round(w*(MAX_SIZE/h));h=MAX_SIZE;}
-  }
-  c.width=w;c.height=h;c.getContext('2d').drawImage(v,0,0,w,h);
-  visitPhoto=c.toDataURL('image/jpeg',.65);
-  c.style.display='block'; v.style.display='none';
-  document.getElementById('cam-taken-badge-visit').style.display='block';
-  if(visitStream){visitStream.getTracks().forEach(t=>t.stop());visitStream=null;}
-}
-async function submitVisit(){
-  const keterangan=document.getElementById('visit-keterangan').value.trim();
-  if(!keterangan){showToast('Isi tujuan/keterangan visit dulu','warning');return;}
-  if(!visitPhoto){showToast('Ambil foto visit dulu','warning');return;}
-  if(!visitLocation){showToast('Lokasi belum tersedia, tunggu atau coba lagi','warning');return;}
-  const btn=document.getElementById('btn-submit-visit');
-  const origHTML=btn.innerHTML;
-  btn.disabled=true; btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
-  try{
-    const now=new Date();
-    const t=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-    let photoToSave=visitPhoto;
-    if(!navigator.onLine){ photoToSave=await compressPhotoForOffline(visitPhoto); }
-    const result=await saveVisitToFirebase({
-      uid:currentUser?.uid, userName:currentUser?.name, userRole:currentUser?.userRole,
-      date:getLocalDateStr(now), time:t,
-      keterangan,
-      lat:visitLocation.lat, lng:visitLocation.lng, accuracy:visitLocation.acc,
-      photoBase64:photoToSave,
-    });
-    closeVisitModal();
-    if(result && result.offline){
-      showToast('Visit tersimpan di perangkat (offline). Sync nanti saat ada internet.','warning');
-    } else {
-      showToast('Visit berhasil disimpan! Pukul '+t,'success');
-    }
-    setTimeout(loadMyVisitToday,1200);
-  }catch(err){
-    showToast('Gagal menyimpan visit: '+(err.message||err),'error');
-  }
-  btn.disabled=false; btn.innerHTML=origHTML;
-}
-async function saveVisitToFirebase(record){
-  const sanitized=Object.fromEntries(Object.entries(record).filter(([_,v])=>v!==undefined));
-  if(!navigator.onLine){ queueVisitPending(sanitized); return {offline:true}; }
-  if(firebaseDb){
-    try{
-      await firebaseDb.collection('visit').add({...sanitized, createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-      return {offline:false};
-    }catch(e){
-      queueVisitPending(sanitized);
-      return {offline:true, reason:e.message};
-    }
-  } else {
-    queueVisitPending(sanitized);
-    return {offline:true};
-  }
-}
-const VISIT_PENDING_KEY='visit_pending_sync';
-function queueVisitPending(record){
-  const list=JSON.parse(localStorage.getItem(VISIT_PENDING_KEY)||'[]');
-  list.push({...record,_queuedAt:new Date().toISOString(),_localId:'v'+Date.now()+Math.random().toString(36).slice(2,7)});
-  localStorage.setItem(VISIT_PENDING_KEY, JSON.stringify(list));
-}
-function getPendingVisit(){ return JSON.parse(localStorage.getItem(VISIT_PENDING_KEY)||'[]'); }
-async function syncPendingVisit(){
-  const list=getPendingVisit();
-  if(!list.length || !navigator.onLine || !firebaseDb) return;
-  const stillPending=[];
-  for(const rec of list){
-    try{
-      const {_queuedAt,_localId,...clean}=rec;
-      await firebaseDb.collection('visit').add({...clean, createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-    }catch(e){ stillPending.push(rec); }
-  }
-  localStorage.setItem(VISIT_PENDING_KEY, JSON.stringify(stillPending));
-  if(stillPending.length<list.length) showToast('Visit tertunda berhasil disinkronkan','success');
-}
-window.addEventListener('online', ()=>{ syncPendingVisit(); });
-
 // RIWAYAT
 function renderHistory(data,filter){
   const filtered=filter==='semua'?data:data.filter(h=>h.type===filter);
@@ -3119,8 +2850,7 @@ function renderHistory(data,filter){
   c.innerHTML=filtered.map(h=>{
     const d=new Date(h.date||Date.now()),tgl=isNaN(d)?h.date:d.getDate()+' '+M[d.getMonth()];
     const day=isNaN(d)?'—':d.getDate(),mon=isNaN(d)?'—':M[d.getMonth()];
-    const dlBadge=h.checkoutMode==='lapangan'?' <span style="background:#ffedd5;color:#9a3412;font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:99px;margin-left:4px">Dinas Luar</span>':'';
-    return`<div class="history-card"><div class="history-date-box"><div class="hd-day">${day}</div><div class="hd-mon">${mon}</div></div><div class="history-info"><div class="hi-type"><i class="fas ${h.type==='masuk'?'fa-sign-in-alt':'fa-sign-out-alt'}" style="color:${h.type==='masuk'?'var(--green)':'var(--accent)'};margin-right:5px"></i>${h.type==='masuk'?'Absen Masuk':'Absen Pulang'}${dlBadge}</div><div class="hi-loc"><i class="fas fa-clock" style="font-size:.7rem"></i> ${h.time||'—'}</div><div class="hi-times"><span>${h.lat?'📍'+h.lat.toFixed(4)+','+h.lng.toFixed(4):'Lokasi tidak tersedia'}</span></div></div></div>`;
+    return`<div class="history-card"><div class="history-date-box"><div class="hd-day">${day}</div><div class="hd-mon">${mon}</div></div><div class="history-info"><div class="hi-type"><i class="fas ${h.type==='masuk'?'fa-sign-in-alt':'fa-sign-out-alt'}" style="color:${h.type==='masuk'?'var(--green)':'var(--accent)'};margin-right:5px"></i>${h.type==='masuk'?'Absen Masuk':'Absen Pulang'}</div><div class="hi-loc"><i class="fas fa-clock" style="font-size:.7rem"></i> ${h.time||'—'}</div><div class="hi-times"><span>${h.lat?'📍'+h.lat.toFixed(4)+','+h.lng.toFixed(4):'Lokasi tidak tersedia'}</span></div></div></div>`;
   }).join('');
 }
 function filterHistory(el,filter){document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderHistory(historyData,filter);}
@@ -3570,7 +3300,6 @@ function renderLaporanTable(data){
     }
     if(r.type==='pulang'){
       grouped[key].pulang = r.time || '—';
-      grouped[key].checkoutMode = r.checkoutMode || null;
       grouped[key].photoPulang=r.photoURL||r.photoBase64||null;
       grouped[key].latPulang=r.lat||null;
       grouped[key].lngPulang=r.lng||null;
@@ -3622,7 +3351,7 @@ function renderLaporanTable(data){
     const batasMasuk = r.izinAutoFill ? '—' : (t ? t.batas : '—');
     // Jam masuk & pulang: izin = '—', normal = jam sebenarnya
     const masukDisplay = r.izinAutoFill ? '—' : (r.masuk || '—');
-    const pulangDisplay = r.izinAutoFill ? '—' : (r.pulang || '—') + (!r.izinAutoFill && r.checkoutMode==='lapangan' ? ' <span style="background:#ffedd5;color:#9a3412;font-size:.6rem;font-weight:700;padding:1px 5px;border-radius:99px">Dinas Luar</span>' : '');
+    const pulangDisplay = r.izinAutoFill ? '—' : (r.pulang || '—');
     // Tombol bukti foto & lokasi (izin tidak punya)
     const hasPhotoMasuk = !!r.photoMasuk;
     const hasPhotoPulang = !!r.photoPulang;
@@ -3681,98 +3410,6 @@ function renderLaporanTable(data){
   }).join('');
 }
 function filterLaporanTable(){if(laporanData.length)renderLaporanTable(laporanData);}
-
-// ==============================================
-// LAPORAN VISIT (terpisah dari rekap absensi)
-// ==============================================
-function switchLaporanMode(mode){
-  const chipA=document.getElementById('lap-chip-absensi'), chipV=document.getElementById('lap-chip-visit');
-  const secA=document.getElementById('laporan-absensi-section'), secV=document.getElementById('laporan-visit-section');
-  if(mode==='visit'){
-    secA.style.display='none'; secV.style.display='block';
-    chipV.style.background='#ecfeff';chipV.style.borderColor='#0891b2';chipV.style.color='#0891b2';
-    chipA.style.background='var(--card)';chipA.style.borderColor='var(--border)';chipA.style.color='var(--text-muted)';
-  } else {
-    secA.style.display='block'; secV.style.display='none';
-    chipA.style.background='var(--primary-light)';chipA.style.borderColor='var(--primary)';chipA.style.color='var(--primary)';
-    chipV.style.background='var(--card)';chipV.style.borderColor='var(--border)';chipV.style.color='var(--text-muted)';
-  }
-}
-function setPeriodeLaporanVisit(mode){
-  const now=new Date();
-  let dari, sampai;
-  if(mode==='today'){ dari=sampai=getLocalDateStr(now); }
-  else if(mode==='week'){
-    const day=now.getDay(); const diffMon=(day===0?-6:1-day);
-    const mon=new Date(now); mon.setDate(now.getDate()+diffMon);
-    const sun=new Date(mon); sun.setDate(mon.getDate()+6);
-    dari=getLocalDateStr(mon); sampai=getLocalDateStr(sun);
-  } else if(mode==='month'){
-    const y=now.getFullYear(), m=String(now.getMonth()+1).padStart(2,'0');
-    dari=`${y}-${m}-01`; sampai=`${y}-${m}-31`;
-  } else if(mode==='lastmonth'){
-    const d=new Date(now.getFullYear(), now.getMonth()-1, 1);
-    const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0');
-    dari=`${y}-${m}-01`; sampai=`${y}-${m}-31`;
-  }
-  document.getElementById('visit-lap-dari').value=dari;
-  document.getElementById('visit-lap-sampai').value=sampai;
-}
-let laporanVisitData=[];
-async function loadLaporanVisit(){
-  if(!hasRole('manager')){showToast('Akses ditolak','error');return;}
-  if(!firebaseDb){showToast('Firebase belum terhubung','error');return;}
-  const start=document.getElementById('visit-lap-dari').value;
-  const end=document.getElementById('visit-lap-sampai').value;
-  if(!start||!end){showToast('Pilih tanggal dari dan sampai','warning');return;}
-  if(start>end){showToast('Tanggal dari tidak boleh lebih besar dari sampai','warning');return;}
-  const btn=document.querySelector('#laporan-visit-section .btn-laporan-load');
-  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Memuat...';
-  try{
-    const snap=await firebaseDb.collection('visit').where('date','>=',start).where('date','<=',end).get();
-    laporanVisitData=snap.docs.map(d=>({id:d.id,...d.data()}))
-      .sort((a,b)=>{ if(a.date!==b.date) return a.date>b.date?1:-1; return (a.time||'')>(b.time||'')?1:-1; });
-    renderLaporanVisitTable(laporanVisitData);
-  }catch(e){
-    const msg=e.message.includes('index')||e.message.includes('Index')
-      ?'Perlu Firestore index — buka Firebase Console → Firestore → Indexes'
-      :'Gagal memuat: '+e.message;
-    showToast(msg,'error');
-    document.getElementById('laporan-visit-empty').style.display='block';
-    document.getElementById('laporan-visit-empty').innerHTML='<i class="fas fa-exclamation-circle" style="font-size:2rem;display:block;margin-bottom:12px;opacity:.5;color:var(--red)"></i><p>'+msg+'</p>';
-  }
-  btn.innerHTML='<i class="fas fa-search"></i> Tampilkan Laporan Visit';
-}
-function renderLaporanVisitTable(data){
-  const nameFilter=(document.getElementById('visit-lap-nama-filter').value||'').toLowerCase();
-  const filtered=nameFilter?data.filter(r=>(r.userName||'').toLowerCase().includes(nameFilter)):data;
-  const empty=document.getElementById('laporan-visit-empty');
-  const statsEl=document.getElementById('visit-rekap-stats');
-  const tableWrap=document.getElementById('visit-rekap-table-wrap');
-  if(!filtered.length){
-    empty.style.display='block'; empty.innerHTML='<i class="fas fa-inbox" style="font-size:2.5rem;display:block;margin-bottom:12px;opacity:.4"></i><p>Tidak ada data visit periode ini</p>';
-    statsEl.style.display='none'; tableWrap.style.display='none';
-    return;
-  }
-  empty.style.display='none'; statsEl.style.display='grid'; tableWrap.style.display='block';
-  document.getElementById('rs-visit-pegawai').textContent=new Set(filtered.map(r=>r.uid)).size;
-  document.getElementById('rs-visit-total').textContent=filtered.length;
-  const M=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-  document.getElementById('visit-rekap-tbody').innerHTML=filtered.map((r,i)=>{
-    const d=new Date(r.date||'');
-    const tgl=isNaN(d)?r.date:d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();
-    const lokBtn=(r.lat&&r.lng)?`<button class="rekap-map-btn" onclick="window.open('https://www.google.com/maps?q=${r.lat},${r.lng}','_blank')"><i class="fas fa-map-marker-alt"></i> Peta</button>`:'—';
-    const fotoBtn=r.photoBase64?`<button class="rekap-foto-btn" onclick="lihatVisitFoto(${i})"><i class="fas fa-camera"></i> Foto</button>`:'—';
-    return '<tr><td>'+(i+1)+'</td><td>'+(r.userName||'—')+'</td><td>'+tgl+'</td><td>'+(r.time||'—')+'</td><td style="max-width:180px;white-space:normal">'+(r.keterangan||'—')+'</td><td>'+lokBtn+'</td><td>'+fotoBtn+'</td></tr>';
-  }).join('');
-}
-function filterVisitTable(){ if(laporanVisitData.length) renderLaporanVisitTable(laporanVisitData); }
-function lihatVisitFoto(idx){
-  const r=laporanVisitData[idx];
-  if(!r||!r.photoBase64) return;
-  const w=window.open('','_blank');
-  w.document.write('<title>Foto Visit — '+(r.userName||'')+'</title><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh"><img src="'+r.photoBase64+'" style="max-width:100%;max-height:100vh"></body>');
-}
 
 // ==============================================
 // EDIT ABSENSI MANUAL OLEH ADMIN/MANAGER
@@ -3942,74 +3579,6 @@ function exportExcel(){
   document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
   showToast('Export berhasil! Buka file .xls dengan Excel','success');
 }
-
-function exportExcelVisit(){
-  if(!laporanVisitData.length){showToast('Muat laporan visit dulu sebelum export','warning');return;}
-  const dari=document.getElementById('visit-lap-dari').value||'';
-  const sampai=document.getElementById('visit-lap-sampai').value||'';
-  const periodeLabel = dari===sampai ? dari : `${dari} sd ${sampai}`;
-  const nameFilter=(document.getElementById('visit-lap-nama-filter').value||'').toLowerCase();
-  const rows=(nameFilter?laporanVisitData.filter(r=>(r.userName||'').toLowerCase().includes(nameFilter)):laporanVisitData)
-    .slice().sort((a,b)=>a.date>b.date?1:a.date<b.date?-1:0);
-  const M=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-  const hdr=['No','Nama Karyawan','Tanggal','Jam','Keterangan/Tujuan Visit','Latitude','Longitude','Foto (URL/Base64)'];
-  const esc=(s)=>String(s===undefined||s===null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-
-  let bodyRows='';
-  rows.forEach((r,i)=>{
-    const d=new Date(r.date||'');const tgl=isNaN(d)?r.date:d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();
-    const bg=i%2===0?'#ffffff':'#f0fdfa';
-    bodyRows+=`<tr style="background:${bg}">
-      <td style="text-align:center;border:1px solid #d1d5db">${i+1}</td>
-      <td style="border:1px solid #d1d5db">${esc(r.userName)}</td>
-      <td style="border:1px solid #d1d5db" x:fmt="@">${esc(tgl)}</td>
-      <td style="text-align:center;border:1px solid #d1d5db" x:fmt="@">${esc(r.time)}</td>
-      <td style="border:1px solid #d1d5db">${esc(r.keterangan)}</td>
-      <td style="text-align:center;border:1px solid #d1d5db">${esc(r.lat||'')}</td>
-      <td style="text-align:center;border:1px solid #d1d5db">${esc(r.lng||'')}</td>
-      <td style="border:1px solid #d1d5db;font-size:9px">${esc(r.photoBase64||'')}</td>
-    </tr>`;
-  });
-
-  const totalKaryawan=new Set(rows.map(r=>r.uid)).size;
-  const colCount=hdr.length;
-  const summaryRow=(label,val)=>`<tr><td style="font-weight:700;border:1px solid #d1d5db">${esc(label)}</td><td style="border:1px solid #d1d5db" colspan="${colCount-1}">${esc(val)}</td></tr>`;
-
-  const html=`<html xmlns:x="urn:schemas-microsoft-com:office:excel">
-<head><meta charset="UTF-8">
-<!--[if gte mso 9]><xml>
-<x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>
-<x:Name>Rekap Visit</x:Name>
-<x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>
-</x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook>
-</xml><![endif]-->
-<style>
-  table{border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:11px}
-  td,th{padding:4px 6px}
-</style>
-</head>
-<body>
-<table>
-  <tr><td colspan="${colCount}" style="font-size:16px;font-weight:700;color:#ffffff;background:#0891b2;text-align:center;padding:10px;border:1px solid #0e7490">LAPORAN REKAP VISIT PT. INDONESIA DWI SEMBILAN</td></tr>
-  <tr><td colspan="${colCount}" style="font-size:11px;font-weight:600;text-align:center;color:#475569;padding:4px;border:1px solid #d1d5db">Periode: ${esc(periodeLabel)} &nbsp;•&nbsp; Diekspor: ${esc(new Date().toLocaleString('id-ID'))}</td></tr>
-  <tr><td colspan="${colCount}" style="padding:2px;border:none"></td></tr>
-  <tr>${hdr.map(h=>`<th style="font-weight:700;color:#ffffff;background:#0891b2;border:1px solid #0e7490;text-align:center">${esc(h)}</th>`).join('')}</tr>
-  ${bodyRows}
-  <tr><td colspan="${colCount}" style="padding:4px;border:none"></td></tr>
-  <tr><td colspan="${colCount}" style="font-weight:700;font-size:13px;background:#cffafe;color:#0e7490;border:1px solid #d1d5db;padding:6px">RINGKASAN</td></tr>
-  ${summaryRow('Total Karyawan', totalKaryawan)}
-  ${summaryRow('Total Visit', rows.length)}
-  ${summaryRow('Periode', periodeLabel)}
-</table>
-</body></html>`;
-
-  const blob=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel;charset=utf-8'});
-  const url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download='Rekap_Visit_'+dari+'_sd_'+sampai+'.xls';
-  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
-  showToast('Export berhasil! Buka file .xls dengan Excel','success');
-}
-
 
 function exportHtmlFoto(){
   if(!laporanData.length){showToast('Muat laporan dulu sebelum export','warning');return;}
